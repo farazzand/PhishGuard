@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="generator" content="Mobirise v6.0.6, mobirise.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+  <link rel="shortcut icon" href="{{ url_for('static', filename='assets/images/logo.png') }}" type="image/x-icon">
+  <meta name="description" content="">
+
+  <title>Scan Result - PhishGuard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/web/assets/mobirise-icons2/mobirise2.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/bootstrap/css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/bootstrap/css/bootstrap-grid.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/bootstrap/css/bootstrap-reboot.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/dropdown/css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/socicon/css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/theme/css/style.css') }}">
+  <link rel="preload" href="https://fonts.googleapis.com/css?family=Jost:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Jost:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i&display=swap"></noscript>
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/mobirise/css/mbr-additional.css') }}" type="text/css">
+</head>
+<body>
+
+  <section data-bs-version="5.1" class="menu menu2 cid-uT8gaNbeiv" once="menu" id="menu2-8">
+    <nav class="navbar navbar-dropdown navbar-expand-lg">
+        <div class="container">
+            <div class="navbar-brand">
+                <span class="navbar-caption-wrap"><a class="navbar-caption text-black text-primary display-7" href="/home">PhishGuard</a></span>
+            </div>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbarSupportedContent" data-bs-target="#navbarSupportedContent" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav nav-dropdown" data-app-modern-menu="true">
+                    <li class="nav-item"><a class="nav-link link text-black text-primary display-4" href="/home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link link text-black text-primary display-4" href="/profile">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link link text-black text-primary display-4" href="/scan">Scan Text</a></li>
+                </ul>
+
+                {% if session.username %}
+                    <div class="navbar-buttons mbr-section-btn"><a class="btn btn-primary display-4" href="/logout">LOGOUT</a></div>
+                {% else %}
+                    <div class="navbar-buttons mbr-section-btn"><a class="btn btn-primary display-4" href="/logout">LOG OUT</a></div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+</section>
+
+<!-- Main Results Section -->
+<section data-bs-version="5.1" class="features22 cid-uT8gtsKe9L" id="features22-f">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10">
+
+                {% if scan_result.scan_type == 'local' %}
+                    <!-- Scan Result Display -->
+                    <div class="item mbr-flex mb-5">
+                        <div class="icon-box w-100 text-center">
+                            {% if scan_result.is_spam %}
+                                <span class="step-number mbr-fonts-style display-1 text-danger">⚠️ SPAM</span>
+                            {% else %}
+                                <span class="step-number mbr-fonts-style display-1 text-success">✅ SAFE</span>
+                            {% endif %}
+                        </div>
+                        <div class="text-box text-center">
+                            <h4 class="icon-title card-title mbr-black mbr-fonts-style display-2">Scan Result</h4>
+                            <h5 class="icon-text mbr-black mbr-fonts-style display-7">
+                                {% if scan_result.is_spam %}
+                                    This message has been identified as spam or phishing content
+                                {% else %}
+                                    This message appears to be legitimate and safe
+                                {% endif %}
+                            </h5>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Results Card -->
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body">
+                            {% if scan_result.is_spam %}
+                                <div class="alert alert-danger">
+                                    <h4 class="alert-heading"><strong>🚨 THREAT DETECTED</strong></h4>
+                                    <p class="mb-2">This message contains suspicious patterns commonly found in spam or phishing attempts.</p>
+                                    <hr>
+                                    <p class="mb-0"><strong>Recommendation:</strong> Do not click any links, download attachments, or provide personal information.</p>
+                                </div>
+                            {% else %}
+                                <div class="alert alert-success">
+                                    <h4 class="alert-heading"><strong>✅ MESSAGE VERIFIED</strong></h4>
+                                    <p class="mb-2">Our analysis indicates this message is likely legitimate.</p>
+                                    <hr>
+                                    <p class="mb-0"><strong>Note:</strong> Always exercise caution with unsolicited messages, even when marked as safe.</p>
+                                </div>
+                            {% endif %}
+
+                            <!-- Analysis Details -->
+                            <div class="row mt-4">
+                                <div class="col-md-4">
+                                    <div class="text-center">
+                                        <h5><strong>Confidence Level</strong></h5>
+                                        <div class="progress mb-2" style="height: 20px;">
+                                            <div class="progress-bar {% if scan_result.confidence > 80 %}bg-danger{% elif scan_result.confidence > 60 %}bg-warning{% else %}bg-success{% endif %}"
+                                                 role="progressbar" style="width: {{ scan_result.confidence }}%">
+                                                {{ scan_result.confidence }}%
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center">
+                                        <h5><strong>Risk Assessment</strong></h5>
+                                        <span class="badge {% if scan_result.risk_level == 'High' %}bg-danger{% elif scan_result.risk_level == 'Medium' %}bg-warning{% else %}bg-success{% endif %} fs-5 p-2">
+                                            {{ scan_result.risk_level }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center">
+                                        <h5><strong>Scan Type</strong></h5>
+                                        <span class="badge bg-secondary fs-6 p-2">{{ scan_result.scan_type|title }}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Model Probabilities -->
+                            <div class="mt-4">
+                                <h5><strong>📊 Detailed Analysis:</strong></h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card bg-light">
+                                            <div class="card-body text-center">
+                                                <h6 class="card-title text-success"><strong>Safe Probability</strong></h6>
+                                                <h4 class="text-success">{{ scan_result.probabilities.not_spam }}%</h4>
+                                                <div class="progress mt-2">
+                                                    <div class="progress-bar bg-success" role="progressbar"
+                                                         style="width: {{ scan_result.probabilities.not_spam }}%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card bg-light">
+                                            <div class="card-body text-center">
+                                                <h6 class="card-title text-danger"><strong>Spam Probability</strong></h6>
+                                                <h4 class="text-danger">{{ scan_result.probabilities.spam }}%</h4>
+                                                <div class="progress mt-2">
+                                                    <div class="progress-bar bg-danger" role="progressbar"
+                                                         style="width: {{ scan_result.probabilities.spam }}%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Detected Keywords (if any) -->
+                            {% if scan_result.detected_keywords %}
+                            <div class="mt-4">
+                                <h5><strong>🔍 Suspicious Keywords Detected:</strong></h5>
+                                <div class="row">
+                                    {% for keyword in scan_result.detected_keywords %}
+                                    <div class="col-md-4 mb-2">
+                                        <span class="badge bg-warning text-dark p-2 me-1">{{ keyword }}</span>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <!-- Prediction Label -->
+                            <div class="mt-4">
+                                <h5><strong>🎯 Final Classification:</strong></h5>
+                                <div class="text-center">
+                                    <span class="badge {% if scan_result.predicted_label == 'Spam' %}bg-danger{% else %}bg-success{% endif %} fs-5 p-3">
+                                        {{ scan_result.predicted_label }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Original Text Preview -->
+                            <div class="mt-4">
+                                <h5><strong>📄 Scanned Content:</strong></h5>
+                                <div class="border rounded p-3 bg-light">
+                                    <small class="text-muted">
+                                        {{ scan_result.original_text[:200] }}
+                                        {% if scan_result.original_text|length > 200 %}...{% endif %}
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Scan Metadata -->
+                            <div class="mt-4 border-top pt-3">
+                                <div class="row text-center">
+                                    <div class="col-md-4">
+                                        <small class="text-muted">
+                                            <strong>Scan ID:</strong><br>
+                                            {{ scan_result.id[:8] }}...
+                                        </small>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">
+                                            <strong>Scan Type:</strong><br>
+                                            {{ scan_result.scan_type|title }}
+                                        </small>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">
+                                            <strong>Characters Analyzed:</strong><br>
+                                            {{ scan_result.original_text|length if scan_result.original_text else 0 }}
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                {% elif scan_result.scan_type == 'ai' %}
+                    <!-- AI Scan Result Display -->
+                    <div class="item mbr-flex mb-5">
+                        <div class="icon-box w-100 text-center">
+                            <span class="step-number mbr-fonts-style display-1 text-primary">🤖 AI ANALYSIS</span>
+                        </div>
+                        <div class="text-box text-center">
+                            <h4 class="icon-title card-title mbr-black mbr-fonts-style display-2">AI Analysis Result</h4>
+                            <h5 class="icon-text mbr-black mbr-fonts-style display-7">
+                                Advanced AI analysis has been performed on your message
+                            </h5>
+                        </div>
+                    </div>
+
+                    <!-- AI Analysis Results Card -->
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body">
+                            <div class="alert alert-info">
+                                <h4 class="alert-heading"><strong>🤖 AI-POWERED ANALYSIS</strong></h4>
+                                <p class="mb-2">Our advanced AI model has analyzed your message using machine learning algorithms.</p>
+                                <hr>
+                                <p class="mb-0"><strong>Analysis:</strong> Review the detailed findings below for comprehensive insights.</p>
+                            </div>
+
+                            <!-- AI Analysis Content -->
+                            <div class="mt-4">
+                                <h5><strong>📋 Detailed AI Analysis:</strong></h5>
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <div class="border rounded p-4 bg-white" style="min-height: 200px;">
+                                            <pre class="mb-0" style="white-space: pre-wrap; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; line-height: 1.5; color: #333;">{{ scan_result.ai_analysis }}</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Analysis Details -->
+                            <div class="row mt-4">
+                                <div class="col-md-4">
+                                    <div class="text-center">
+                                        <h5><strong>Analysis Type</strong></h5>
+                                        <span class="badge bg-primary fs-6 p-2" style="color: white;">AI-Powered</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center">
+                                        <h5><strong>Processing Method</strong></h5>
+                                        <span class="badge bg-info fs-6 p-2">{{ scan_result.scan_type|title }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center">
+                                        <h5><strong>Status</strong></h5>
+                                        <span class="badge bg-success fs-6 p-2">Complete</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Original Text Preview -->
+                            {% if scan_result.original_text %}
+                            <div class="mt-4">
+                                <h5><strong>📄 Analyzed Content:</strong></h5>
+                                <div class="border rounded p-3 bg-light">
+                                    <small class="text-muted">
+                                        {{ scan_result.original_text[:200] }}
+                                        {% if scan_result.original_text|length > 200 %}...{% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                            {% endif %}
+
+
+
+                            <!-- Scan Metadata -->
+                            <div class="mt-4 border-top pt-3">
+                                <div class="row text-center">
+                                    <div class="col-md-4">
+                                        <small class="text-muted">
+                                            <strong>Scan ID:</strong><br>
+                                            {% if scan_result.id %}{{ scan_result.id[:8] }}...{% else %}AI-SCAN{% endif %}
+                                        </small>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">
+                                            <strong>Analysis Type:</strong><br>
+                                            {{ scan_result.scan_type|title }} Model
+                                        </small>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">
+                                            <strong>Characters Analyzed:</strong><br>
+                                            {{ scan_result.original_text|length if scan_result.original_text else 'N/A' }}
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- AI Disclaimer -->
+                            <div class="mt-3 p-3 bg-light rounded border-start border-primary border-4">
+                                <small class="text-muted">
+                                    <strong>ℹ️ AI Analysis Note:</strong> This analysis is generated by artificial intelligence and should be used as a supplementary tool. Always exercise your own judgment when evaluating suspicious content.
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- Action Buttons -->
+                <div class="text-center mt-4">
+                    <div class="row justify-content-center">
+                        <div class="col-auto mb-2">
+                            <a href="/scan" class="btn btn-primary btn-lg">Scan Another Message</a>
+                        </div>
+                        <div class="col-auto mb-2">
+                            <a href="/profile" class="btn btn-outline-primary btn-lg">My Profile</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Section - Temporarily Disabled -->
+                {% if scan_result %}
+                <div class="mt-5">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Scan Complete!</h5>
+                            <p class="card-text">Your message has been analyzed successfully.</p>
+                            <div class="alert alert-info">
+                                <small>💡 <strong>Tip:</strong> Always verify suspicious messages through official channels before taking any action.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section data-bs-version="5.1" class="footer7 cid-uT8gaOdOxY" once="footers" id="footer7-a">
+    <div class="mbr-overlay" style="opacity: 0.6; background-color: rgb(35, 35, 35);"></div>
+    <div class="container">
+        <div class="media-container-row align-center mbr-white">
+            <div class="col-12">
+                <p class="mbr-text mb-0 mbr-fonts-style display-7">
+                    © Copyright 2025 Faraz Zand - Harvard CS50x Final Project</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='assets/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/smoothscroll/smooth-scroll.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/ytplayer/index.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/dropdown/js/navbar-dropdown.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/theme/js/script.js') }}"></script>
+
+</body>
+</html>
